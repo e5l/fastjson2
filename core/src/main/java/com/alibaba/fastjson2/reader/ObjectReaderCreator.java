@@ -1675,7 +1675,8 @@ public class ObjectReaderCreator {
                 if (field != null) {
                     if (Modifier.isPublic(field.getModifiers())) {
                         fieldName = field.getName();
-                    } else if (len == 1) {
+                    } else if (len == 1 || beanInfo.kotlin) {
+                        // kotlin: the private backing field carries the real property name (e.g. mId, not MId)
                         fieldInfo.alternateNames = new String[]{fieldName};
                         fieldName = field.getName();
                     }

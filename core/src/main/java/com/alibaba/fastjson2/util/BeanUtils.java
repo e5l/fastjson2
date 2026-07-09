@@ -1423,7 +1423,8 @@ public abstract class BeanUtils {
             chars[0] = (char) (chars[0] + 32);
             String fieldName1 = new String(chars);
             Field field = BeanUtils.getDeclaredField(method.getDeclaringClass(), fieldName1);
-            if (field != null && Modifier.isPublic(field.getModifiers())) {
+            // kotlin: the private backing field carries the real property name (e.g. cId, not CId)
+            if (field != null && (kotlin || Modifier.isPublic(field.getModifiers()))) {
                 fieldName = field.getName();
             }
         }
