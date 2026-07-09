@@ -317,8 +317,9 @@ public class ObjectWriterBaseModule
             if (annotations.length == 0 && KotlinUtils.isKotlin(objectClass)) {
                 annotations = getAnnotations(field.getType());
                 Constructor kotlinConstructor = KotlinUtils.getKotlinConstructor(getConstructor(objectClass));
-                if (kotlinConstructor != null) {
-                    String[] paramNames = KotlinUtils.getKoltinConstructorParameters(objectClass);
+                String[] paramNames;
+                if (kotlinConstructor != null
+                        && (paramNames = KotlinUtils.getKoltinConstructorParameters(objectClass)) != null) {
                     for (int i = 0; i < paramNames.length; i++) {
                         if (paramNames[i].equals(field.getName())) {
                             annotations = kotlinConstructor.getParameterAnnotations()[i];
