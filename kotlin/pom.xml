@@ -75,6 +75,12 @@
                             <sourceDirs>
                                 <sourceDir>${project.basedir}/src/main/kotlin</sourceDir>
                             </sourceDirs>
+                            <!-- emit the oldest metadata the compiler supports so consumers on
+                                 older Kotlin versions can still use this module; without this the
+                                 published jar carries the plugin's own metadata version and locks
+                                 out every consumer more than one minor release behind it -->
+                            <languageVersion>1.8</languageVersion>
+                            <apiVersion>1.8</apiVersion>
                         </configuration>
                     </execution>
                     <execution>
