@@ -1,7 +1,6 @@
 package com.alibaba.fastjson2.util;
 
 import com.alibaba.fastjson2.codec.BeanInfo;
-import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Reflection;
 import kotlin.reflect.KClass;
 import kotlin.reflect.KFunction;
@@ -66,8 +65,10 @@ public class KotlinUtils {
 
             if (paramCount > 2) {
                 Class<?>[] parameterTypes = constructor.getParameterTypes();
+                // compare by name: resolving the DefaultConstructorMarker class literal throws
+                // IllegalAccessError on kotlin-stdlib <= 1.4, where the class is package-private
                 if (parameterTypes[paramCount - 2] == int.class &&
-                        parameterTypes[paramCount - 1] == DefaultConstructorMarker.class
+                        "kotlin.jvm.internal.DefaultConstructorMarker".equals(parameterTypes[paramCount - 1].getName())
                 ) {
                     beanInfo.markerConstructor = constructor;
                     continue;
